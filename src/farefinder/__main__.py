@@ -99,7 +99,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     for cfg in configs:
         result, changes = _process(cfg, data_dir, args.dry_run)
-        emit = should_email(cfg.alert_policy, changes)
+        emit = not args.dry_run and should_email(cfg.alert_policy, changes)
         any_email = any_email or emit
         html_parts.append(build_html(cfg, changes, result.notes))
         text_parts.append(build_text(cfg, changes, result.notes))
@@ -112,6 +112,7 @@ def cmd_run(args: argparse.Namespace) -> int:
                 "crosscheck_calls": result.crosscheck_calls,
                 "google_offers": result.google_offer_count,
                 "date_pairs": result.date_pairs,
+                "notes": result.notes,
                 "best": {c: {"price": o.price, "airline": o.airline, "source": o.source}
                          for c, o in result.best_by_cabin.items()},
                 "drops": [c.cabin for c in changes if c.is_drop],

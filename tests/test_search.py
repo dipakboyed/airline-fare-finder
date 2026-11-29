@@ -122,3 +122,24 @@ def test_run_search_crosscheck_unconfigured_is_google_only():
     assert res.crosscheck_calls == 0
     assert res.best_by_cabin["ECONOMY"].source == "google"
     assert any("not configured" in n for n in res.notes)
+
+
+def test_non_economy_search_does_not_claim_a_crosscheck_fallback():
+    google = FakeGoogle([])
+    google.notes = ["Google BUSINESS: 1 itinerary without a usable price"]
+    tp = FakeTravelpayouts()
+    res = run_search(make_cfg(cabins=("PREMIUM_ECONOMY", "BUSINESS")), google=google, crosscheck=tp)
+    assert res.crosscheck_calls == 0
+    assert not tp.pair_calls
+    assert google.notes[0] in res.notes
+    assert any("cannot cross-check or back up" in n for n in res.notes)
+    assert not any("relying on cross-check" in n for n in res.notes)
+
+
+def test_missing_google_economy_uses_fallback_even_when_business_is_available():
+    tp = FakeTravelpayouts()
+    res = run_search(make_cfg(), google=FakeGoogle([offer("BUSINESS", "SQ", 5000)]), crosscheck=tp)
+    assert res.crosscheck_calls == 4
+    assert res.best_by_cabin["BUSINESS"].price == 5000
+    assert any("sampling Travelpayouts" in n for n in res.notes)
+    assert any("returned no matching economy offers in 4 calls" in n for n in res.notes)

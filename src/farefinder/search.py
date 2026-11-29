@@ -111,19 +111,21 @@ def run_search(
     notes: list[str] = []
 
     google_offers = google.search(cfg, matrix, cfg.cabins)
+    notes.extend(getattr(google, "notes", []))
     all_offers: list[FareOffer] = list(google_offers)
     if not google_offers:
-        notes.append("google returned no offers (possibly blocked); relying on cross-check")
+        notes.append("google returned no offers matching the configured constraints")
 
     # Travelpayouts is economy-only, so cross-check only the ECONOMY cabin.
     econ_cabins = ["ECONOMY"] if "ECONOMY" in cfg.cabins else []
     crosscheck_calls = 0
     budget = cfg.crosscheck_max_calls_per_run
     if crosscheck.configured and budget > 0 and econ_cabins:
-        if google_offers:
+        if any(o.cabin == "ECONOMY" for o in google_offers):
             candidates = _top_candidates(google_offers, econ_cabins, top_n)
         else:
             candidates = _fallback_candidates(matrix, econ_cabins, budget)
+            notes.append("sampling Travelpayouts for economy fares only")
         for dep, ret, cabin in candidates:
             if crosscheck_calls >= budget:
                 break
@@ -134,6 +136,13 @@ def run_search(
                 notes.append(f"crosscheck error for {dep}->{ret} {cabin}: {exc}")
     elif not crosscheck.configured:
         notes.append("cross-check (Travelpayouts) not configured; results are Google-only")
+    if not econ_cabins:
+        notes.append(
+            "Travelpayouts cannot cross-check or back up the requested cabins "
+            "(economy-only); Premium Economy/Business require priced Google results"
+        )
+    elif crosscheck_calls and not any(o.source == "travelpayouts" for o in all_offers):
+        notes.append(f"Travelpayouts returned no matching economy offers in {crosscheck_calls} calls")
 
     return RunResult(
         config_name=cfg.name,

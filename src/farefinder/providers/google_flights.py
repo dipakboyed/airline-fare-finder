@@ -13,6 +13,7 @@ the query anyway). Travelpayouts supplies per-leg transfer counts.
 from __future__ import annotations
 
 import json
+import logging
 import time
 import urllib.parse
 from datetime import date, datetime
@@ -29,6 +30,11 @@ SEAT_MAP = {
     "BUSINESS": "business",
     "FIRST": "first",
 }
+logger = logging.getLogger(__name__)
+
+
+class GoogleFlightsError(RuntimeError):
+    """Google could not be fetched or its response could not be parsed."""
 
 
 def google_flights_url(origin: str, destination: str, depart: date, ret: date, cabin: str) -> str:
@@ -124,14 +130,17 @@ def extract_items_from_html(html: str) -> list:
     parser = LexborHTMLParser(html)
     script = parser.css_first(r"script.ds\:1")
     if script is None:
-        return []
+        raise GoogleFlightsError("missing itinerary data (blocked/consent page or schema drift)")
     js = script.text()
     try:
         data = js.split("data:", 1)[1].rsplit(",", 1)[0]
         payload = json.loads(data)
-        items = payload[3][0]
-    except (IndexError, TypeError, ValueError):
-        return []
+        group = payload[3]
+        items = group[0] if group is not None else None
+        if items is not None and not isinstance(items, list):
+            raise ValueError("itineraries must be a list")
+    except (IndexError, TypeError, ValueError) as exc:
+        raise GoogleFlightsError("invalid itinerary data (Google schema drift)") from exc
     return items or []
 
 
@@ -142,13 +151,14 @@ class GoogleFlightsProvider:
 
     def __init__(self, request_delay_s: float = 1.0):
         self.request_delay_s = request_delay_s
+        self.notes: list[str] = []
 
     def _fetch_html(self, cfg: SearchConfig, depart: date, ret: date, cabin: str) -> str:
         from fast_flights import FlightQuery, Passengers, create_filter, fetch_flights_html
 
         flights = [
-            FlightQuery(date=depart.isoformat(), from_airport=cfg.origin, to_airport=cfg.destination, max_stops=cfg.max_stops),
-            FlightQuery(date=ret.isoformat(), from_airport=cfg.destination, to_airport=cfg.origin, max_stops=cfg.max_stops),
+            FlightQuery(date=depart.isoformat(), from_airport=cfg.origin, to_airport=cfg.destination, max_stops=cfg.max_stops, airlines=list(cfg.preferred_airlines) or None),
+            FlightQuery(date=ret.isoformat(), from_airport=cfg.destination, to_airport=cfg.origin, max_stops=cfg.max_stops, airlines=list(cfg.preferred_airlines) or None),
         ]
         query = create_filter(
             flights=flights,
@@ -163,10 +173,10 @@ class GoogleFlightsProvider:
     def search_pair(self, cfg: SearchConfig, depart: date, ret: date, cabin: str) -> list[FareOffer]:
         try:
             html = self._fetch_html(cfg, depart, ret, cabin)
-        except Exception:
-            return []
+        except Exception as exc:
+            raise GoogleFlightsError(f"fetch failed: {type(exc).__name__}: {exc}") from exc
         items = extract_items_from_html(html)
-        return parse_itineraries(
+        offers = parse_itineraries(
             items,
             origin=cfg.origin,
             destination=cfg.destination,
@@ -177,12 +187,28 @@ class GoogleFlightsProvider:
             preferred_airlines=cfg.preferred_airlines,
             max_stops=cfg.max_stops,
         )
+        if not offers:
+            unpriced = sum(_safe_price(item) is None for item in items)
+            note = (
+                f"Google {cabin} {depart}->{ret}: {len(items)} itineraries, "
+                f"{unpriced} without a usable price; no priced offers matching "
+                f"airlines={','.join(cfg.preferred_airlines) or 'any'}, max_stops={cfg.max_stops}"
+            )
+            self.notes.append(note)
+            logger.warning(note)
+        return offers
 
     def search(self, cfg: SearchConfig, date_pairs: list[tuple[date, date]], cabins: Iterable[str]) -> list[FareOffer]:
         offers: list[FareOffer] = []
+        self.notes = []
         for cabin in cabins:
             for depart, ret in date_pairs:
-                offers.extend(self.search_pair(cfg, depart, ret, cabin))
+                try:
+                    offers.extend(self.search_pair(cfg, depart, ret, cabin))
+                except GoogleFlightsError as exc:
+                    note = f"Google {cabin} {depart}->{ret}: {exc}"
+                    self.notes.append(note)
+                    logger.warning(note)
                 if self.request_delay_s:
                     time.sleep(self.request_delay_s)
         return offers

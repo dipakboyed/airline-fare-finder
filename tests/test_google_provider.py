@@ -2,8 +2,14 @@ import json
 from datetime import date
 from pathlib import Path
 
+import pytest
+
+from farefinder.config import load_search_config
 from farefinder.models import FareOffer
 from farefinder.providers.google_flights import (
+    GoogleFlightsError,
+    GoogleFlightsProvider,
+    extract_items_from_html,
     google_flights_url,
     parse_itineraries,
 )
@@ -67,3 +73,74 @@ def test_google_url_is_well_formed():
     url = google_flights_url("SEA", "CCU", date(2026, 7, 21), date(2026, 8, 4), "BUSINESS")
     assert url.startswith("https://www.google.com/travel/flights?q=")
     assert "SEA" in url and "CCU" in url
+
+
+def google_html(items):
+    payload = [None, None, None, [items]]
+    return '<script class="ds:1">AF_initDataCallback({data:' + json.dumps(payload) + ',sideChannel:{}});</script>'
+
+
+def test_extract_items_from_html_handles_hidden_prices():
+    items = load_items()
+    assert extract_items_from_html(google_html(items)) == items
+    assert extract_items_from_html(google_html(None)) == []
+
+
+@pytest.mark.parametrize("html", [
+    "<html><title>Consent</title></html>",
+    '<script class="ds:1">data:invalid,sideChannel:{}</script>',
+    '<script class="ds:1">data:[],sideChannel:{}</script>',
+    google_html(42),
+])
+def test_extract_items_rejects_missing_or_invalid_data(html):
+    with pytest.raises(GoogleFlightsError):
+        extract_items_from_html(html)
+
+
+def test_query_filters_both_legs_without_relaxing_trip(monkeypatch):
+    import fast_flights
+
+    cfg = load_search_config(Path(__file__).parents[1] / "config/searches/sea-ccu.yaml")
+    captured = {}
+
+    def create_filter(**kwargs):
+        captured.update(kwargs)
+        return "query"
+
+    monkeypatch.setattr(fast_flights, "create_filter", create_filter)
+    monkeypatch.setattr(fast_flights, "fetch_flights_html", lambda query: "html")
+    result = GoogleFlightsProvider(0)._fetch_html(cfg, cfg.depart_from, date(2027, 2, 18), "BUSINESS")
+    assert result == "html"
+    assert [f.airlines for f in captured["flights"]] == [["SQ"], ["SQ"]]
+    assert [f.max_stops for f in captured["flights"]] == [1, 1]
+    assert captured["passengers"].adults == 3
+    assert captured["seat"] == "business"
+    assert captured["currency"] == "USD"
+
+
+def test_singapore_hidden_price_is_diagnosed_not_reported_as_a_fare(monkeypatch):
+    cfg = load_search_config(Path(__file__).parents[1] / "config/searches/sea-ccu.yaml")
+    provider = GoogleFlightsProvider(0)
+    monkeypatch.setattr(provider, "_fetch_html", lambda *args: google_html(load_items()))
+    assert provider.search(cfg, [(cfg.depart_from, date(2027, 2, 18))], ["BUSINESS"]) == []
+    assert "3 itineraries, 1 without a usable price" in provider.notes[0]
+    assert "airlines=SQ" in provider.notes[0]
+    assert "blocked" not in provider.notes[0]
+
+
+def test_fetch_failure_is_reported_and_other_searches_continue(monkeypatch):
+    cfg = load_search_config(Path(__file__).parents[1] / "config/searches/sea-ccu.yaml")
+    provider = GoogleFlightsProvider(0)
+
+    def fetch(cfg, dep, ret, cabin):
+        if cabin == "BUSINESS":
+            raise OSError("network unavailable")
+        items = load_items()
+        items[2][1] = [[None, 4500]]
+        return google_html(items)
+
+    monkeypatch.setattr(provider, "_fetch_html", fetch)
+    offers = provider.search(cfg, [(cfg.depart_from, date(2027, 2, 18))], ["BUSINESS", "PREMIUM_ECONOMY"])
+    assert len(offers) == 1
+    assert offers[0].airline == "SQ"
+    assert "fetch failed: OSError: network unavailable" in provider.notes[0]

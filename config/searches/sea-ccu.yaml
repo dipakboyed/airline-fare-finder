@@ -1,4 +1,4 @@
-# Case #1: SEA -> CCU, next 3 weeks, 10-20 day trip, best fare per cabin.
+# Case #1: SEA -> CCU, February 12-14, 2027, 6-7 day trip.
 name: sea-ccu
 origin: SEA
 destination: CCU
@@ -14,7 +14,7 @@ trip_length_days: [6,7]
 
 cabins: [PREMIUM_ECONOMY, BUSINESS]
 
-# IATA airline codes: Singapore, Emirates, Qatar (all offer 1-stop SEA->CCU).
+# Singapore only, via SIN. Unpriced Google itineraries are not fare offers.
 preferred_airlines: [SQ]
 
 passengers: 3
@@ -31,5 +31,5 @@ sampling:
   depart_step_days: 1
   trip_length_step_days: 1
 
-# Max cross-check (Travelpayouts) confirmations per run.
+# Economy-only cross-check; not used for the cabins requested above.
 crosscheck_max_calls_per_run: 15

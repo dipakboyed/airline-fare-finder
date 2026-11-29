@@ -99,14 +99,16 @@ def test_cli_run_emits_report_and_outputs(tmp_path, monkeypatch, capsys):
 
 
 def test_cli_dry_run_does_not_persist(tmp_path, monkeypatch, capsys):
-    cfg_path = _write_cfg(tmp_path)
+    cfg_path = _write_cfg(tmp_path, policy="every_run")
     data_dir = tmp_path / "data"
     monkeypatch.setattr(cli, "run_search", lambda cfg: _make_result({"ECONOMY": _offer("ECONOMY", "QR", 1450)}))
     rc = cli.main(["run", "--config", str(cfg_path), "--data-dir", str(data_dir),
                    "--report-out", str(tmp_path / "r.html"), "--text-out", str(tmp_path / "r.txt"),
                    "--dry-run"])
     assert rc == 0
-    capsys.readouterr()
+    output = json.loads(capsys.readouterr().out)
+    assert output["should_email"] is False
+    assert output["runs"][0]["should_email"] is False
     assert not (data_dir / "latest").exists()  # nothing persisted
 
 

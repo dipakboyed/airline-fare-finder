@@ -47,6 +47,10 @@ def build_subject(cfg: SearchConfig, changes: list[CabinChange]) -> str:
 def build_text(cfg: SearchConfig, changes: list[CabinChange], notes: list[str]) -> str:
     route = f"{cfg.origin} -> {cfg.destination}"
     lines = [f"Fare report for {route}", ""]
+    found = {c.cabin for c in changes}
+    for cabin in cfg.cabins:
+        if cabin not in found:
+            lines.append(f"- {_CABIN_LABELS.get(cabin, cabin)}: no priced offers matching your constraints")
     for c in sorted(changes, key=lambda c: c.price):
         label = _CABIN_LABELS.get(c.cabin, c.cabin)
         flags = []
@@ -99,6 +103,15 @@ def build_html(cfg: SearchConfig, changes: list[CabinChange], notes: list[str]) 
             "</tr>"
         )
     notes_html = ""
+    found = {c.cabin for c in changes}
+    for cabin in cfg.cabins:
+        if cabin not in found:
+            label = html.escape(_CABIN_LABELS.get(cabin, cabin))
+            rows.append(
+                f'<tr><td style="padding:8px"><b>{label}</b></td>'
+                '<td colspan="5" style="padding:8px;color:#555">'
+                'No priced offers matching your constraints. See notes below.</td></tr>'
+            )
     if notes:
         items = "".join(f"<li>{html.escape(n)}</li>" for n in notes)
         notes_html = f'<p style="color:#888;font-size:12px">Notes:<ul>{items}</ul></p>'

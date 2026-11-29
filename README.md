@@ -5,9 +5,9 @@ trip length, cabins, preferred airlines, max stops), it finds the best fare per
 cabin, remembers previous runs, and **emails you when fares drop** — all on a
 daily GitHub Actions schedule, no machine required.
 
-Case #1 ships ready to go: **SEA &rarr; CCU**, next 3 weeks, 10&ndash;20 day trip,
-Economy / Premium Economy / Business, on Singapore / Emirates / Qatar (each offers
-a genuine 1-stop routing via SIN / DXB / DOH).
+The configured **SEA &rarr; CCU** trip departs February 12&ndash;14, 2027 for
+6&ndash;7 days, with 3 passengers in Premium Economy / Business on Singapore
+Airlines only (at most one stop).
 
 ## How it works
 
@@ -66,6 +66,22 @@ python -m farefinder run --config config/searches/sea-ccu.yaml --dry-run
 ```
 
 Without a Travelpayouts token it still runs Google-only (no economy cross-check).
+
+### Troubleshooting missing fares
+
+Airline restrictions are sent to Google on both legs and checked locally.
+Google can return itineraries without a price; these are deliberately omitted
+rather than treated as zero-cost fares. Reports and workflow summaries include
+per-date/cabin diagnostics distinguishing unpriced or filtered itineraries from
+fetch failures and missing/invalid Google response data.
+
+Travelpayouts cannot back up Premium Economy or Business searches, even with a
+valid token. For the Singapore-only SEA&ndash;CCU trip, missing Google prices
+mean no reportable fare; check the same dates, cabin and passenger count manually
+with Google or Singapore Airlines. Broaden airlines/dates only if acceptable for
+your trip. No prices are invented and no cabin restrictions are silently relaxed.
+
+`--dry-run` writes reports and diagnostics without saving history or emailing.
 
 ## Scheduling & email (GitHub Actions)
 

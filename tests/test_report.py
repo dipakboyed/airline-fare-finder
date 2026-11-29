@@ -67,3 +67,21 @@ def test_html_escapes_untrusted_notes():
     html = build_html(_cfg(), changes, notes=["<script>alert(1)</script>"])
     assert "<script>alert(1)</script>" not in html
     assert "&lt;script&gt;" in html
+
+
+def test_empty_report_explains_missing_cabins_instead_of_blank_table():
+    cfg = _cfg()
+    report = build_html(cfg, [], ["No usable Google prices"])
+    text = build_text(cfg, [], [])
+    for cabin in ("Economy", "Business"):
+        assert cabin in report
+        assert f"{cabin}: no priced offers matching your constraints" in text
+    assert report.count("No priced offers matching your constraints") == 2
+    assert "No usable Google prices" in report
+
+
+def test_partial_report_labels_only_missing_cabin_unavailable():
+    report = build_html(_cfg(), [_change("ECONOMY", "QR", 1400)], [])
+    assert "USD 1,400" in report
+    assert report.count("No priced offers matching your constraints") == 1
+    assert "<b>Business</b>" in report
