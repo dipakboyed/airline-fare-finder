@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 import html
-from datetime import date
+from datetime import timedelta
 
 from .config import SearchConfig
 from .history import CabinChange
+from .providers.google_flights import google_search_url
 
 _CABIN_LABELS = {
     "ECONOMY": "Economy",
@@ -51,6 +52,8 @@ def build_text(cfg: SearchConfig, changes: list[CabinChange], notes: list[str]) 
     for cabin in cfg.cabins:
         if cabin not in found:
             lines.append(f"- {_CABIN_LABELS.get(cabin, cabin)}: no priced offers matching your constraints")
+            url = google_search_url(cfg, cfg.depart_from, cfg.depart_from + timedelta(days=cfg.trip_min_days), cabin)
+            lines.append(f"    Search manually (first date pair): {url}")
     for c in sorted(changes, key=lambda c: c.price):
         label = _CABIN_LABELS.get(c.cabin, c.cabin)
         flags = []
@@ -107,10 +110,12 @@ def build_html(cfg: SearchConfig, changes: list[CabinChange], notes: list[str]) 
     for cabin in cfg.cabins:
         if cabin not in found:
             label = html.escape(_CABIN_LABELS.get(cabin, cabin))
+            url = google_search_url(cfg, cfg.depart_from, cfg.depart_from + timedelta(days=cfg.trip_min_days), cabin)
             rows.append(
                 f'<tr><td style="padding:8px"><b>{label}</b></td>'
-                '<td colspan="5" style="padding:8px;color:#555">'
-                'No priced offers matching your constraints. See notes below.</td></tr>'
+                '<td colspan="4" style="padding:8px;color:#555">'
+                'No priced offers matching your constraints. See notes below.</td>'
+                f'<td style="padding:8px"><a href="{html.escape(url)}">search manually (first date pair)</a></td></tr>'
             )
     if notes:
         items = "".join(f"<li>{html.escape(n)}</li>" for n in notes)

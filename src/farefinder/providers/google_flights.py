@@ -14,13 +14,17 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 import urllib.parse
 from datetime import date, datetime
-from typing import Iterable
+from typing import TYPE_CHECKING, Iterable
 
 from ..config import SearchConfig
 from ..models import FareOffer, utcnow
+
+if TYPE_CHECKING:
+    from fast_flights import Query
 
 # Lazy import so unit tests that only exercise the pure parser don't need the
 # network stack (primp/selectolax) to be importable.
@@ -35,6 +39,30 @@ logger = logging.getLogger(__name__)
 
 class GoogleFlightsError(RuntimeError):
     """Google could not be fetched or its response could not be parsed."""
+
+
+def _create_query(cfg: SearchConfig, depart: date, ret: date, cabin: str) -> Query:
+    from fast_flights import FlightQuery, Passengers, create_filter
+
+    airlines = list(cfg.preferred_airlines) or None
+    flights = [
+        FlightQuery(date=depart.isoformat(), from_airport=cfg.origin, to_airport=cfg.destination, max_stops=cfg.max_stops, airlines=airlines),
+        FlightQuery(date=ret.isoformat(), from_airport=cfg.destination, to_airport=cfg.origin, max_stops=cfg.max_stops, airlines=airlines),
+    ]
+    return create_filter(
+        flights=flights,
+        seat=SEAT_MAP.get(cabin, "economy"),
+        trip="round-trip",
+        passengers=Passengers(adults=cfg.passengers),
+        currency=cfg.currency,
+        max_stops=cfg.max_stops,
+    )
+
+
+def google_search_url(cfg: SearchConfig, depart: date, ret: date, cabin: str) -> str:
+    """Link to the same constrained query used to fetch fares."""
+    params = _create_query(cfg, depart, ret, cabin).params()
+    return "https://www.google.com/travel/flights?" + urllib.parse.urlencode(params)
 
 
 def google_flights_url(origin: str, destination: str, depart: date, ret: date, cabin: str) -> str:
@@ -69,6 +97,7 @@ def parse_itineraries(
     preferred_airlines: Iterable[str] = (),
     max_stops: int | None = None,
     fetched_at: datetime | None = None,
+    booking_url: str | None = None,
 ) -> list[FareOffer]:
     """Turn Google's `payload[3][0]` itinerary list into FareOffers.
 
@@ -113,7 +142,7 @@ def parse_itineraries(
                     stops_out=stops,
                     stops_ret=stops,
                     source="google",
-                    booking_url=google_flights_url(origin, destination, depart_date, return_date, cabin),
+                    booking_url=booking_url or google_flights_url(origin, destination, depart_date, return_date, cabin),
                     fetched_at=fetched_at,
                 )
             )
@@ -132,9 +161,11 @@ def extract_items_from_html(html: str) -> list:
     if script is None:
         raise GoogleFlightsError("missing itinerary data (blocked/consent page or schema drift)")
     js = script.text()
+    if re.search(r"\berrorHasStatus:\s*true\b", js):
+        raise GoogleFlightsError("Google returned an error status (no results or upstream search error)")
     try:
-        data = js.split("data:", 1)[1].rsplit(",", 1)[0]
-        payload = json.loads(data)
+        data = js.split("data:", 1)[1].lstrip()
+        payload, _ = json.JSONDecoder().raw_decode(data)
         group = payload[3]
         items = group[0] if group is not None else None
         if items is not None and not isinstance(items, list):
@@ -154,21 +185,9 @@ class GoogleFlightsProvider:
         self.notes: list[str] = []
 
     def _fetch_html(self, cfg: SearchConfig, depart: date, ret: date, cabin: str) -> str:
-        from fast_flights import FlightQuery, Passengers, create_filter, fetch_flights_html
+        from fast_flights import fetch_flights_html
 
-        flights = [
-            FlightQuery(date=depart.isoformat(), from_airport=cfg.origin, to_airport=cfg.destination, max_stops=cfg.max_stops, airlines=list(cfg.preferred_airlines) or None),
-            FlightQuery(date=ret.isoformat(), from_airport=cfg.destination, to_airport=cfg.origin, max_stops=cfg.max_stops, airlines=list(cfg.preferred_airlines) or None),
-        ]
-        query = create_filter(
-            flights=flights,
-            seat=SEAT_MAP.get(cabin, "economy"),
-            trip="round-trip",
-            passengers=Passengers(adults=cfg.passengers),
-            currency=cfg.currency,
-            max_stops=cfg.max_stops,
-        )
-        return fetch_flights_html(query)
+        return fetch_flights_html(_create_query(cfg, depart, ret, cabin))
 
     def search_pair(self, cfg: SearchConfig, depart: date, ret: date, cabin: str) -> list[FareOffer]:
         try:
@@ -186,6 +205,7 @@ class GoogleFlightsProvider:
             currency=cfg.currency,
             preferred_airlines=cfg.preferred_airlines,
             max_stops=cfg.max_stops,
+            booking_url=google_search_url(cfg, depart, ret, cabin),
         )
         if not offers:
             unpriced = sum(_safe_price(item) is None for item in items)

@@ -74,6 +74,8 @@ Google can return itineraries without a price; these are deliberately omitted
 rather than treated as zero-cost fares. Reports and workflow summaries include
 per-date/cabin diagnostics distinguishing unpriced or filtered itineraries from
 fetch failures and missing/invalid Google response data.
+Unavailable cabins still get a report row and a manual Google search link for
+the first date pair, preserving passenger count, cabin, airline and stop filters.
 
 Travelpayouts cannot back up Premium Economy or Business searches, even with a
 valid token. For the Singapore-only SEA&ndash;CCU trip, missing Google prices

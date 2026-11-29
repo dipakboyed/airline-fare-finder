@@ -36,45 +36,6 @@ jobs:
           pip install -r requirements.txt
           pip install .
 
-      - name: Diagnose Google result groups
-        if: ${{ inputs.dry_run }}
-        run: |
-          python - <<'PY'
-          import json
-          from dataclasses import replace
-          from datetime import date
-          from selectolax.lexbor import LexborHTMLParser
-          from farefinder.config import load_search_config
-          from farefinder.providers.google_flights import GoogleFlightsProvider
-          cfg = load_search_config("config/searches/sea-ccu.yaml")
-          for airlines in [("SQ",), ()]:
-              for cabin in cfg.cabins:
-                  html = GoogleFlightsProvider(0)._fetch_html(replace(cfg, preferred_airlines=airlines), date(2027, 2, 12), date(2027, 2, 18), cabin)
-                  script = LexborHTMLParser(html).css_first(r"script.ds\:1")
-                  print("DIAGNOSTIC", airlines, cabin)
-                  if script is None:
-                      print("missing ds:1")
-                      continue
-                  data = script.text().split("data:", 1)[1].rsplit(",", 1)[0]
-                  try:
-                      payload = json.loads(data)
-                  except ValueError as exc:
-                      print(type(exc).__name__, str(exc), "suffix", data[-100:])
-                      continue
-                  print("payload length", len(payload))
-                  for i, group in enumerate(payload):
-                      if i not in (2, 3):
-                          continue
-                      print("group", i, "type", type(group).__name__, "length", len(group) if isinstance(group, list) else None)
-                      if not group or not isinstance(group[0], list):
-                          continue
-                      for item in group[0]:
-                          try:
-                              print("carrier", item[0][0], "price", item[1], "segments", len(item[0][2]))
-                          except (IndexError, TypeError):
-                              print("non-itinerary")
-          PY
-
       - name: Run fare search
         id: fares
         env:

@@ -1,4 +1,5 @@
 import json
+import urllib.parse
 from datetime import date
 from pathlib import Path
 
@@ -97,6 +98,18 @@ def test_extract_items_rejects_missing_or_invalid_data(html):
         extract_items_from_html(html)
 
 
+def test_google_error_status_is_not_misreported_as_schema_drift():
+    html = '<script class="ds:1">AF_initDataCallback({data:[null],errorHasStatus: true,sideChannel:{}});</script>'
+    with pytest.raises(GoogleFlightsError, match="error status") as error:
+        extract_items_from_html(html)
+    assert "schema drift" not in str(error.value)
+
+
+def test_extract_items_ignores_trailing_callback_metadata():
+    html = google_html(load_items()).replace("sideChannel:{}", "sideChannel:{value:[1,2]}")
+    assert extract_items_from_html(html) == load_items()
+
+
 def test_query_filters_both_legs_without_relaxing_trip(monkeypatch):
     import fast_flights
 
@@ -144,3 +157,22 @@ def test_fetch_failure_is_reported_and_other_searches_continue(monkeypatch):
     assert len(offers) == 1
     assert offers[0].airline == "SQ"
     assert "fetch failed: OSError: network unavailable" in provider.notes[0]
+
+
+def test_offer_link_preserves_the_actual_fetch_query(monkeypatch):
+    import fast_flights
+
+    cfg = load_search_config(Path(__file__).parents[1] / "config/searches/sea-ccu.yaml")
+    captured = {}
+
+    def fetch(query):
+        captured.update(query.params())
+        items = load_items()
+        items[2][1] = [[None, 4500]]
+        return google_html(items)
+
+    monkeypatch.setattr(fast_flights, "fetch_flights_html", fetch)
+    offers = GoogleFlightsProvider(0).search_pair(cfg, cfg.depart_from, date(2027, 2, 18), "BUSINESS")
+    assert len(offers) == 1
+    params = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(offers[0].booking_url).query, keep_blank_values=True))
+    assert params == captured
