@@ -2,7 +2,7 @@
   "config_name": "sea-ccu",
   "origin": "SEA",
   "destination": "CCU",
-  "generated_at": "2026-12-13T05:52:31.740008+00:00",
+  "generated_at": "2026-12-14T05:30:21.405066+00:00",
   "best_by_cabin": {
     "PREMIUM_ECONOMY": {
       "origin": "SEA",
@@ -17,7 +17,22 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-12%20through%202027-02-18%20premium%20economy",
-      "fetched_at": "2026-12-13T05:52:17.970923+00:00"
+      "fetched_at": "2026-12-14T05:30:07.177649+00:00"
+    },
+    "BUSINESS": {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-14",
+      "return_date": "2027-02-21",
+      "cabin": "BUSINESS",
+      "airline": "QR",
+      "price": 17913.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-14%20through%202027-02-21%20business",
+      "fetched_at": "2026-12-14T05:30:20.404826+00:00"
     }
   },
   "all_offers": [
@@ -34,7 +49,7 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-12%20through%202027-02-18%20premium%20economy",
-      "fetched_at": "2026-12-13T05:52:17.970923+00:00"
+      "fetched_at": "2026-12-14T05:30:07.177649+00:00"
     },
     {
       "origin": "SEA",
@@ -49,11 +64,116 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-12%20through%202027-02-18%20premium%20economy",
-      "fetched_at": "2026-12-13T05:52:17.970923+00:00"
+      "fetched_at": "2026-12-14T05:30:07.177649+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-14",
+      "return_date": "2027-02-20",
+      "cabin": "PREMIUM_ECONOMY",
+      "airline": "EK",
+      "price": 17189.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-14%20through%202027-02-20%20premium%20economy",
+      "fetched_at": "2026-12-14T05:30:11.902074+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-14",
+      "return_date": "2027-02-21",
+      "cabin": "PREMIUM_ECONOMY",
+      "airline": "EK",
+      "price": 17189.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-14%20through%202027-02-21%20premium%20economy",
+      "fetched_at": "2026-12-14T05:30:13.181114+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-12",
+      "return_date": "2027-02-18",
+      "cabin": "BUSINESS",
+      "airline": "QR",
+      "price": 28634.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-12%20through%202027-02-18%20business",
+      "fetched_at": "2026-12-14T05:30:14.565264+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-12",
+      "return_date": "2027-02-18",
+      "cabin": "BUSINESS",
+      "airline": "EK",
+      "price": 28748.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-12%20through%202027-02-18%20business",
+      "fetched_at": "2026-12-14T05:30:14.565264+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-12",
+      "return_date": "2027-02-18",
+      "cabin": "BUSINESS",
+      "airline": "MULTI",
+      "price": 28748.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-12%20through%202027-02-18%20business",
+      "fetched_at": "2026-12-14T05:30:14.565264+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-14",
+      "return_date": "2027-02-21",
+      "cabin": "BUSINESS",
+      "airline": "QR",
+      "price": 17913.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-14%20through%202027-02-21%20business",
+      "fetched_at": "2026-12-14T05:30:20.404826+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CCU",
+      "depart_date": "2027-02-14",
+      "return_date": "2027-02-21",
+      "cabin": "BUSINESS",
+      "airline": "EK",
+      "price": 24554.0,
+      "currency": "USD",
+      "stops_out": 1,
+      "stops_ret": 1,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CCU%20on%202027-02-14%20through%202027-02-21%20business",
+      "fetched_at": "2026-12-14T05:30:20.404826+00:00"
     }
   ],
   "crosscheck_calls": 0,
-  "google_offer_count": 2,
+  "google_offer_count": 9,
   "date_pairs": 6,
   "notes": []
 }
