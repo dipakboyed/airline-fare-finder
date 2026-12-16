@@ -2,7 +2,7 @@
   "config_name": "sea-chi",
   "origin": "SEA",
   "destination": "CHI",
-  "generated_at": "2026-12-15T11:54:18.263111+00:00",
+  "generated_at": "2026-12-16T07:19:35.553905+00:00",
   "best_by_cabin": {
     "ECONOMY": {
       "origin": "SEA",
@@ -17,7 +17,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     "BUSINESS": {
       "origin": "SEA",
@@ -32,7 +32,7 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     }
   },
   "all_offers": [
@@ -49,7 +49,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -64,7 +64,7 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -79,7 +79,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -88,13 +88,13 @@
       "return_date": "2027-04-05",
       "cabin": "ECONOMY",
       "airline": "UA",
-      "price": 1297.0,
+      "price": 1301.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -109,7 +109,22 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CHI",
+      "depart_date": "2027-04-02",
+      "return_date": "2027-04-05",
+      "cabin": "ECONOMY",
+      "airline": "DL",
+      "price": 1467.0,
+      "currency": "USD",
+      "stops_out": 0,
+      "stops_ret": 0,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -124,7 +139,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -133,13 +148,13 @@
       "return_date": "2027-04-05",
       "cabin": "ECONOMY",
       "airline": "UA",
-      "price": 1528.0,
+      "price": 1544.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -148,13 +163,13 @@
       "return_date": "2027-04-05",
       "cabin": "ECONOMY",
       "airline": "UA",
-      "price": 1560.0,
+      "price": 1566.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -169,7 +184,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -184,7 +199,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -199,7 +214,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -214,7 +229,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -229,22 +244,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
-    },
-    {
-      "origin": "SEA",
-      "destination": "CHI",
-      "depart_date": "2027-04-02",
-      "return_date": "2027-04-05",
-      "cabin": "ECONOMY",
-      "airline": "DL",
-      "price": 2139.0,
-      "currency": "USD",
-      "stops_out": 0,
-      "stops_ret": 0,
-      "source": "google",
-      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20economy",
-      "fetched_at": "2026-12-15T11:54:14.480004+00:00"
+      "fetched_at": "2026-12-16T07:19:29.161517+00:00"
     },
     {
       "origin": "SEA",
@@ -259,7 +259,7 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -274,7 +274,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -289,22 +289,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
-    },
-    {
-      "origin": "SEA",
-      "destination": "CHI",
-      "depart_date": "2027-04-02",
-      "return_date": "2027-04-05",
-      "cabin": "BUSINESS",
-      "airline": "AA",
-      "price": 3023.0,
-      "currency": "USD",
-      "stops_out": 0,
-      "stops_ret": 0,
-      "source": "google",
-      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -319,7 +304,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -328,13 +313,28 @@
       "return_date": "2027-04-05",
       "cabin": "BUSINESS",
       "airline": "AA",
-      "price": 3173.0,
+      "price": 3122.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CHI",
+      "depart_date": "2027-04-02",
+      "return_date": "2027-04-05",
+      "cabin": "BUSINESS",
+      "airline": "AA",
+      "price": 3260.0,
+      "currency": "USD",
+      "stops_out": 0,
+      "stops_ret": 0,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -343,13 +343,28 @@
       "return_date": "2027-04-05",
       "cabin": "BUSINESS",
       "airline": "UA",
-      "price": 3540.0,
+      "price": 3464.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
+    },
+    {
+      "origin": "SEA",
+      "destination": "CHI",
+      "depart_date": "2027-04-02",
+      "return_date": "2027-04-05",
+      "cabin": "BUSINESS",
+      "airline": "AA",
+      "price": 3597.0,
+      "currency": "USD",
+      "stops_out": 0,
+      "stops_ret": 0,
+      "source": "google",
+      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -364,7 +379,7 @@
       "stops_ret": 1,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -373,13 +388,13 @@
       "return_date": "2027-04-05",
       "cabin": "BUSINESS",
       "airline": "UA",
-      "price": 3891.0,
+      "price": 3879.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -388,13 +403,13 @@
       "return_date": "2027-04-05",
       "cabin": "BUSINESS",
       "airline": "UA",
-      "price": 4066.0,
+      "price": 3933.0,
       "currency": "USD",
       "stops_out": 0,
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     },
     {
       "origin": "SEA",
@@ -409,22 +424,7 @@
       "stops_ret": 0,
       "source": "google",
       "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
-    },
-    {
-      "origin": "SEA",
-      "destination": "CHI",
-      "depart_date": "2027-04-02",
-      "return_date": "2027-04-05",
-      "cabin": "BUSINESS",
-      "airline": "AA",
-      "price": 4704.0,
-      "currency": "USD",
-      "stops_out": 0,
-      "stops_ret": 0,
-      "source": "google",
-      "booking_url": "https://www.google.com/travel/flights?q=Flights%20from%20SEA%20to%20CHI%20on%202027-04-02%20through%202027-04-05%20business",
-      "fetched_at": "2026-12-15T11:54:16.982706+00:00"
+      "fetched_at": "2026-12-16T07:19:31.797324+00:00"
     }
   ],
   "crosscheck_calls": 1,
