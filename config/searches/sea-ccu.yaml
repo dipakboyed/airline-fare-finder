@@ -6,18 +6,18 @@ max_stops: 1
 
 # Departure window. Relative tokens: "today", "+Nd". Or an ISO date (YYYY-MM-DD).
 depart_window:
-  from: 2027-02-12
-  to: 2027-02-14
+  from: 2027-06-12
+  to: 2027-06-24
 
 # Inclusive [min, max] total trip length in days.
-trip_length_days: [6,7]
+trip_length_days: [14,28]
 
 cabins: [PREMIUM_ECONOMY, BUSINESS]
 
 # IATA airline codes: Singapore, Emirates, Qatar (all offer 1-stop SEA->CCU).
-#preferred_airlines: [SQ]
+preferred_airlines: [SQ]
 
-passengers: 3
+passengers: 4
 currency: USD
 
 # Fares at or below this (USD) are flagged as deals.
